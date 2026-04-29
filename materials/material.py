@@ -36,80 +36,80 @@ class Material:
 MATERIALS = {
     "red_herb": Material(
         id="red_herb",
-        name="Red Herb",
-        description="A common herb with fire properties",
+        name="红药草",
+        description="带有火焰属性的常见药草",
         color=RED,
         rarity="common",
         element="fire"
     ),
     "blue_mushroom": Material(
         id="blue_mushroom",
-        name="Blue Mushroom",
-        description="A mushroom found near water sources",
+        name="蓝蘑菇",
+        description="在水源附近生长的蘑菇",
         color=BLUE,
         rarity="common",
         element="water"
     ),
     "crystal": Material(
         id="crystal",
-        name="Crystal",
-        description="A pure crystalline substance",
+        name="水晶",
+        description="纯净的结晶体",
         color=WHITE,
         rarity="common",
         element="earth"
     ),
     "moonflower": Material(
         id="moonflower",
-        name="Moonflower",
-        description="A flower that blooms only at night",
+        name="月光花",
+        description="只在夜晚绽放的花朵",
         color=PURPLE,
         rarity="uncommon",
         element="light"
     ),
     "dragon_scale": Material(
         id="dragon_scale",
-        name="Dragon Scale",
-        description="A scale from an ancient dragon",
+        name="龙鳞",
+        description="远古巨龙的鳞片",
         color=ORANGE,
         rarity="epic",
         element="fire"
     ),
     "fairy_dust": Material(
         id="fairy_dust",
-        name="Fairy Dust",
-        description="Magical dust from fairy wings",
+        name="精灵尘",
+        description="来自精灵翅膀的魔法粉尘",
         color=PINK,
         rarity="rare",
         element="air"
     ),
     "goblin_ear": Material(
         id="goblin_ear",
-        name="Goblin Ear",
-        description="A dried goblin ear",
+        name="哥布林耳朵",
+        description="晒干的哥布林耳朵",
         color=GREEN,
         rarity="uncommon",
         element="earth"
     ),
     "unicorn_hair": Material(
         id="unicorn_hair",
-        name="Unicorn Hair",
-        description="A strand from a unicorn's mane",
+        name="独角兽鬃毛",
+        description="独角兽鬃毛上的一缕",
         color=WHITE,
         rarity="epic",
         element="light"
     ),
     "black_pearl": Material(
         id="black_pearl",
-        name="Black Pearl",
-        description="A dark pearl from the deep ocean",
+        name="黑珍珠",
+        description="来自深海的黑暗珍珠",
         color=BROWN,
         rarity="rare",
         element="dark"
     ),
     "fire_essence": Material(
         id="fire_essence",
-        name="Fire Essence",
-        description="Concentrated fire energy",
+        name="火焰精华",
+        description="浓缩的火焰能量",
         color=YELLOW,
         rarity="uncommon",
         element="fire"

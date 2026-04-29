@@ -44,7 +44,7 @@ class MagicPotionShop:
     def __init__(self):
         # 屏幕设置
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-        pygame.display.set_caption("Magic Potion Workshop")
+        pygame.display.set_caption("魔法药水工坊")
         self.clock = pygame.time.Clock()
         self.running = True
         
@@ -76,21 +76,21 @@ class MagicPotionShop:
         # 主菜单按钮
         self.start_button = Button(
             SCREEN_WIDTH // 2 - 100, SCREEN_HEIGHT // 2 - 50,
-            200, 60, "Start Game",
+            200, 60, "开始游戏",
             GOLD, YELLOW, BLACK, 32
         )
         self.quit_button = Button(
             SCREEN_WIDTH // 2 - 100, SCREEN_HEIGHT // 2 + 30,
-            200, 60, "Quit",
+            200, 60, "退出游戏",
             GRAY, DARK_GRAY, BLACK, 32
         )
         
         # 游戏中的UI
         # 顶部状态栏
-        self.gold_label = Label(20, 10, "Gold: 0", 28, GOLD)
-        self.satisfaction_label = Label(200, 10, "Satisfaction: 100%", 28, GREEN)
-        self.day_label = Label(500, 10, "Day: 1", 28, BLACK)
-        self.time_label = Label(700, 10, "Time: 0:00", 28, RED)
+        self.gold_label = Label(20, 10, "金币: 0", 28, GOLD)
+        self.satisfaction_label = Label(200, 10, "满意度: 100%", 28, GREEN)
+        self.day_label = Label(500, 10, "第 1 天", 28, BLACK)
+        self.time_label = Label(700, 10, "时间: 0:00", 28, RED)
         
         # 满意度进度条
         self.satisfaction_bar = ProgressBar(200, 45, 200, 20, 0, 100, 100, GREEN, DARK_GRAY)
@@ -99,18 +99,18 @@ class MagicPotionShop:
         self.cauldron_rect = pygame.Rect(500, 200, 200, 200)
         
         # 火候控制
-        self.heat_up_button = Button(720, 300, 60, 40, "Heat+", RED, (255, 100, 100), WHITE)
-        self.heat_down_button = Button(720, 350, 60, 40, "Heat-", BLUE, (100, 100, 255), WHITE)
+        self.heat_up_button = Button(720, 300, 60, 40, "加热+", RED, (255, 100, 100), WHITE)
+        self.heat_down_button = Button(720, 350, 60, 40, "降温-", BLUE, (100, 100, 255), WHITE)
         self.heat_bar = ProgressBar(500, 420, 200, 25, 0, 100, 0, RED, DARK_GRAY)
-        self.heat_label = Label(500, 400, "Heat: 0", 20, BLACK)
+        self.heat_label = Label(500, 400, "火候: 0", 20, BLACK)
         
         # 搅拌按钮
-        self.stir_button = Button(500, 460, 200, 50, "Stir!", ORANGE, YELLOW, BLACK, 28)
-        self.stir_label = Label(500, 520, "Stirs: 0", 20, BLACK)
+        self.stir_button = Button(500, 460, 200, 50, "搅拌!", ORANGE, YELLOW, BLACK, 28)
+        self.stir_label = Label(500, 520, "搅拌次数: 0", 20, BLACK)
         
         # 酿造按钮
-        self.brew_button = Button(500, 560, 200, 50, "Brew Potion", PURPLE, PINK, WHITE, 28)
-        self.reset_button = Button(500, 620, 200, 40, "Reset Cauldron", GRAY, DARK_GRAY, BLACK)
+        self.brew_button = Button(500, 560, 200, 50, "酿造药水", PURPLE, PINK, WHITE, 28)
+        self.reset_button = Button(500, 620, 200, 40, "重置坩埚", GRAY, DARK_GRAY, BLACK)
         
         # 坩埚材料槽位
         self.cauldron_slots: List[InventorySlot] = []
@@ -128,21 +128,21 @@ class MagicPotionShop:
                 self.material_slots.append(slot)
         
         # 订单区域
-        self.order_panel = Panel(800, 80, 380, 300, "Orders")
+        self.order_panel = Panel(800, 80, 380, 300, "订单")
         
         # 顾客区域
-        self.customer_panel = Panel(800, 400, 380, 200, "Customers")
+        self.customer_panel = Panel(800, 400, 380, 200, "顾客")
         
         # 右侧按钮
-        self.recipe_book_button = Button(800, 620, 120, 40, "Recipe Book", BLUE, CYAN, WHITE)
-        self.shop_button = Button(930, 620, 120, 40, "Shop", GOLD, YELLOW, BLACK)
-        self.pause_button = Button(1060, 620, 120, 40, "Pause", GRAY, DARK_GRAY, BLACK)
+        self.recipe_book_button = Button(800, 620, 120, 40, "配方书", BLUE, CYAN, WHITE)
+        self.shop_button = Button(930, 620, 120, 40, "商店", GOLD, YELLOW, BLACK)
+        self.pause_button = Button(1060, 620, 120, 40, "暂停", GRAY, DARK_GRAY, BLACK)
         
         # 配方书界面元素
-        self.recipe_back_button = Button(50, SCREEN_HEIGHT - 80, 150, 50, "Back", GRAY, DARK_GRAY, BLACK)
+        self.recipe_back_button = Button(50, SCREEN_HEIGHT - 80, 150, 50, "返回", GRAY, DARK_GRAY, BLACK)
         
         # 商店界面元素
-        self.shop_back_button = Button(50, SCREEN_HEIGHT - 80, 150, 50, "Back", GRAY, DARK_GRAY, BLACK)
+        self.shop_back_button = Button(50, SCREEN_HEIGHT - 80, 150, 50, "返回", GRAY, DARK_GRAY, BLACK)
         self.shop_slots: List[InventorySlot] = []
         for row in range(3):
             for col in range(4):
@@ -152,24 +152,24 @@ class MagicPotionShop:
                 self.shop_slots.append(slot)
         
         # 升级按钮
-        self.upgrade_crucible_btn = Button(800, 100, 180, 50, "Upgrade Crucible", GOLD, YELLOW, BLACK)
-        self.upgrade_heat_btn = Button(800, 160, 180, 50, "Upgrade Heat", RED, (255, 100, 100), WHITE)
-        self.upgrade_stir_btn = Button(800, 220, 180, 50, "Upgrade Stir", ORANGE, YELLOW, BLACK)
+        self.upgrade_crucible_btn = Button(800, 100, 180, 50, "升级坩埚", GOLD, YELLOW, BLACK)
+        self.upgrade_heat_btn = Button(800, 160, 180, 50, "升级火候", RED, (255, 100, 100), WHITE)
+        self.upgrade_stir_btn = Button(800, 220, 180, 50, "升级搅拌", ORANGE, YELLOW, BLACK)
         
         # 每日摘要界面
         self.next_day_button = Button(
             SCREEN_WIDTH // 2 - 100, SCREEN_HEIGHT - 100,
-            200, 50, "Next Day", GREEN, (100, 255, 100), BLACK
+            200, 50, "下一天", GREEN, (100, 255, 100), BLACK
         )
         
         # 游戏结束界面
         self.restart_button = Button(
             SCREEN_WIDTH // 2 - 100, SCREEN_HEIGHT // 2 + 50,
-            200, 50, "Restart", GREEN, (100, 255, 100), BLACK
+            200, 50, "重新开始", GREEN, (100, 255, 100), BLACK
         )
         self.game_quit_button = Button(
             SCREEN_WIDTH // 2 - 100, SCREEN_HEIGHT // 2 + 120,
-            200, 50, "Quit", GRAY, DARK_GRAY, BLACK
+            200, 50, "退出", GRAY, DARK_GRAY, BLACK
         )
     
     def _update_material_slots(self):
@@ -209,10 +209,10 @@ class MagicPotionShop:
     
     def _update_ui_text(self):
         """更新UI文本"""
-        self.gold_label.set_text(f"Gold: {self.game_state.gold}")
+        self.gold_label.set_text(f"金币: {self.game_state.gold}")
         
         satisfaction = self.game_state.satisfaction
-        self.satisfaction_label.set_text(f"Satisfaction: {int(satisfaction)}%")
+        self.satisfaction_label.set_text(f"满意度: {int(satisfaction)}%")
         
         # 更新满意度条颜色
         if satisfaction >= 70:
@@ -224,18 +224,18 @@ class MagicPotionShop:
         
         self.satisfaction_bar.set_value(satisfaction)
         
-        self.day_label.set_text(f"Day: {self.game_state.day}")
+        self.day_label.set_text(f"第 {self.game_state.day} 天")
         
         # 更新时间显示
         time_left = self.game_state.day_timer
         minutes = int(time_left // 60)
         seconds = int(time_left % 60)
-        self.time_label.set_text(f"Time: {minutes}:{seconds:02d}")
+        self.time_label.set_text(f"时间: {minutes}:{seconds:02d}")
         
         # 更新火候和搅拌
-        self.heat_label.set_text(f"Heat: {int(self.game_state.cauldron_heat)}")
+        self.heat_label.set_text(f"火候: {int(self.game_state.cauldron_heat)}")
         self.heat_bar.set_value(self.game_state.cauldron_heat)
-        self.stir_label.set_text(f"Stirs: {self.game_state.cauldron_stirs}")
+        self.stir_label.set_text(f"搅拌次数: {self.game_state.cauldron_stirs}")
     
     def _handle_events(self):
         """处理事件"""
@@ -341,25 +341,25 @@ class MagicPotionShop:
             success, cost, remaining, msg = self.game_state.upgrade_system.upgrade_crucible(self.game_state.gold)
             if success:
                 self.game_state.gold = remaining
-                self.message_popup.show("Success!", f"Crucible upgraded!\nSpent: {cost} gold")
+                self.message_popup.show("成功!", f"坩埚升级成功!\n花费: {cost} 金币")
             else:
-                self.message_popup.show("Failed", msg)
+                self.message_popup.show("失败", msg)
         
         if self.upgrade_heat_btn.handle_event(event):
             success, cost, remaining, msg = self.game_state.upgrade_system.upgrade_heat(self.game_state.gold)
             if success:
                 self.game_state.gold = remaining
-                self.message_popup.show("Success!", f"Heat control upgraded!\nSpent: {cost} gold")
+                self.message_popup.show("成功!", f"火候控制升级成功!\n花费: {cost} 金币")
             else:
-                self.message_popup.show("Failed", msg)
+                self.message_popup.show("失败", msg)
         
         if self.upgrade_stir_btn.handle_event(event):
             success, cost, remaining, msg = self.game_state.upgrade_system.upgrade_stir(self.game_state.gold)
             if success:
                 self.game_state.gold = remaining
-                self.message_popup.show("Success!", f"Stirring upgraded!\nSpent: {cost} gold")
+                self.message_popup.show("成功!", f"搅拌升级成功!\n花费: {cost} 金币")
             else:
-                self.message_popup.show("Failed", msg)
+                self.message_popup.show("失败", msg)
         
         # 购买材料
         all_materials = get_all_materials()
@@ -372,9 +372,9 @@ class MagicPotionShop:
                     if self.game_state.gold >= price:
                         self.game_state.gold -= price
                         self.game_state.inventory.add_material(mat.id)
-                        self.message_popup.show("Purchased!", f"Bought {mat.name}\nSpent: {price} gold")
+                        self.message_popup.show("购买成功!", f"购买了 {mat.name}\n花费: {price} 金币")
                     else:
-                        self.message_popup.show("Failed", "Not enough gold!")
+                        self.message_popup.show("失败", "金币不足!")
     
     def _handle_day_summary_events(self, event: pygame.event.Event):
         """处理每日摘要事件"""
@@ -395,7 +395,7 @@ class MagicPotionShop:
         ingredients = self.game_state.cauldron_ingredients
         
         if len(ingredients) < 2:
-            self.message_popup.show("Failed", "Need at least 2 ingredients!")
+            self.message_popup.show("失败", "需要至少2种材料!")
             return
         
         # 检查配方
@@ -403,7 +403,7 @@ class MagicPotionShop:
         
         if not potion_id:
             # 配方失败
-            self.message_popup.show("Failed", "Invalid combination!\nTry different ingredients.")
+            self.message_popup.show("失败", "配方无效!\n请尝试不同的材料组合。")
             self.game_state.add_satisfaction(-2)
             self._reset_cauldron()
             return
@@ -443,16 +443,33 @@ class MagicPotionShop:
             self.game_state.add_gold(payment)
             self.game_state.add_satisfaction(satisfaction_change)
             
-            msg = f"Order Completed!\nPotion: {potion.name}\nQuality: {quality_level}\nPayment: {payment} gold"
+            # 品质中文翻译
+            quality_cn = {
+                "Perfect": "完美",
+                "Excellent": "优秀",
+                "Good": "良好",
+                "Fair": "一般",
+                "Poor": "低劣"
+            }.get(quality_level, quality_level)
+            
+            msg = f"订单完成!\n药水: {potion.name}\n品质: {quality_cn}\n报酬: {payment} 金币"
             if is_new_discovery:
-                msg += "\nNew Recipe Discovered!"
-            self.message_popup.show("Success!", msg)
+                msg += "\n发现新配方!"
+            self.message_popup.show("成功!", msg)
         else:
             # 没有匹配的订单，只是制作了药水
-            msg = f"Potion Created!\n{potion.name}\nQuality: {quality_level}\nValue: {final_value} gold"
+            quality_cn = {
+                "Perfect": "完美",
+                "Excellent": "优秀",
+                "Good": "良好",
+                "Fair": "一般",
+                "Poor": "低劣"
+            }.get(quality_level, quality_level)
+            
+            msg = f"药水制作成功!\n{potion.name}\n品质: {quality_cn}\n价值: {final_value} 金币"
             if is_new_discovery:
-                msg += "\nNew Recipe Discovered!"
-            self.message_popup.show("Success!", msg)
+                msg += "\n发现新配方!"
+            self.message_popup.show("成功!", msg)
         
         # 重置坩埚
         self._reset_cauldron()
@@ -556,7 +573,7 @@ class MagicPotionShop:
         except:
             title_font = pygame.font.SysFont('Arial', 64)
         
-        title_surface = title_font.render("Magic Potion Workshop", True, GOLD)
+        title_surface = title_font.render("魔法药水工坊", True, GOLD)
         title_rect = title_surface.get_rect(centerx=SCREEN_WIDTH // 2, y=100)
         self.screen.blit(title_surface, title_rect)
         
@@ -566,7 +583,7 @@ class MagicPotionShop:
         except:
             sub_font = pygame.font.SysFont('Arial', 32)
         
-        sub_surface = sub_font.render("Brew, Sell, Prosper!", True, WHITE)
+        sub_surface = sub_font.render("酿造 · 出售 · 致富!", True, WHITE)
         sub_rect = sub_surface.get_rect(centerx=SCREEN_WIDTH // 2, y=180)
         self.screen.blit(sub_surface, sub_rect)
         
@@ -596,7 +613,7 @@ class MagicPotionShop:
             except:
                 pause_font = pygame.font.SysFont('Arial', 48)
             
-            pause_surface = pause_font.render("PAUSED", True, RED)
+            pause_surface = pause_font.render("已暂停", True, RED)
             pause_rect = pause_surface.get_rect(center=(SCREEN_WIDTH // 2, 400))
             self.screen.blit(pause_surface, pause_rect)
         
@@ -606,8 +623,34 @@ class MagicPotionShop:
         except:
             inv_font = pygame.font.SysFont('Arial', 24)
         
-        inv_label = inv_font.render("Materials", True, BLACK)
+        inv_label = inv_font.render("材料库存", True, BLACK)
         self.screen.blit(inv_label, (20, 60))
+        
+        # 绘制配料提示
+        try:
+            hint_font = pygame.font.Font(None, 18)
+        except:
+            hint_font = pygame.font.SysFont('Arial', 18)
+        
+        # 显示当前材料组合提示
+        ingredients = self.game_state.cauldron_ingredients
+        if ingredients:
+            hint_text = f"已放入: {len(ingredients)} 种材料 (需要2-3种)"
+        else:
+            hint_text = "提示: 点击下方材料放入坩埚"
+        
+        hint_surface = hint_font.render(hint_text, True, PURPLE)
+        self.screen.blit(hint_surface, (350, 95))
+        
+        # 显示订单需要的最佳火候和搅拌提示
+        orders = self.game_state.order_manager.get_all_active_orders()
+        if orders:
+            first_order = orders[0]
+            potion = get_potion(first_order.potion_id)
+            if potion:
+                order_hint = f"订单建议: 火候={potion.required_heat}, 搅拌={potion.required_stirs}次"
+                order_hint_surface = hint_font.render(order_hint, True, BLUE)
+                self.screen.blit(order_hint_surface, (350, 75))
         
         # 绘制材料槽位
         for slot in self.material_slots:
@@ -694,7 +737,7 @@ class MagicPotionShop:
         except:
             title_font = pygame.font.SysFont('Arial', 28)
         
-        title_surface = title_font.render("Orders", True, BLACK)
+        title_surface = title_font.render("订单列表", True, BLACK)
         self.screen.blit(title_surface, (820, 90))
         
         # 绘制订单
@@ -715,7 +758,7 @@ class MagicPotionShop:
             
             # 订单信息
             potion = get_potion(order.potion_id)
-            potion_name = potion.name if potion else "Unknown"
+            potion_name = potion.name if potion else "未知"
             
             # 药水颜色指示
             color_rect = pygame.Rect(815, y + 5, 20, 20)
@@ -726,21 +769,26 @@ class MagicPotionShop:
             self.screen.blit(name_text, (845, y + 5))
             
             # 顾客名
-            customer_text = order_font.render(f"Customer: {order.customer_name}", True, DARK_GRAY)
+            customer_text = order_font.render(f"顾客: {order.customer_name}", True, DARK_GRAY)
             self.screen.blit(customer_text, (815, y + 30))
             
             # 时间剩余
-            time_text = order_font.render(f"Time: {int(order.time_remaining)}s", True, 
+            time_text = order_font.render(f"剩余时间: {int(order.time_remaining)}秒", True, 
                                           order.get_urgency_color())
             self.screen.blit(time_text, (815, y + 50))
             
             # 价格
-            value_text = order_font.render(f"Value: {order.potion_value}g", True, GOLD)
+            value_text = order_font.render(f"价值: {order.potion_value}金币", True, GOLD)
             self.screen.blit(value_text, (950, y + 50))
+            
+            # 显示最佳火候和搅拌提示
+            if potion and i == 0:
+                hint_text = order_font.render(f"推荐: 火候{potion.required_heat}, 搅拌{potion.required_stirs}次", True, BLUE)
+                self.screen.blit(hint_text, (815, y + 65))
         
         # 如果没有订单
         if not orders:
-            no_order_text = order_font.render("No active orders", True, GRAY)
+            no_order_text = order_font.render("暂无订单", True, GRAY)
             self.screen.blit(no_order_text, (820, 150))
     
     def _draw_customers(self):
@@ -756,7 +804,7 @@ class MagicPotionShop:
         except:
             title_font = pygame.font.SysFont('Arial', 28)
         
-        title_surface = title_font.render("Customers", True, BLACK)
+        title_surface = title_font.render("等待顾客", True, BLACK)
         self.screen.blit(title_surface, (820, 410))
         
         # 绘制顾客
@@ -766,6 +814,14 @@ class MagicPotionShop:
             cust_font = pygame.font.Font(None, 18)
         except:
             cust_font = pygame.font.SysFont('Arial', 18)
+        
+        # 心情中文翻译
+        mood_cn = {
+            "happy": "开心",
+            "neutral": "一般",
+            "impatient": "不耐烦",
+            "angry": "生气"
+        }
         
         for i, customer in enumerate(customers[:3]):  # 最多显示3个
             x = 820 + i * 120
@@ -791,10 +847,16 @@ class MagicPotionShop:
             name_text = cust_font.render(customer.name, True, BLACK)
             name_rect = name_text.get_rect(centerx=x + 40, y=y + 95)
             self.screen.blit(name_text, name_rect)
+            
+            # 心情文字
+            mood_text = mood_cn.get(customer.mood, customer.mood)
+            mood_surface = cust_font.render(mood_text, True, mood_color)
+            mood_rect = mood_surface.get_rect(centerx=x + 40, y=y - 10)
+            self.screen.blit(mood_surface, mood_rect)
         
         # 如果没有顾客
         if not customers:
-            no_cust_text = cust_font.render("No customers waiting", True, GRAY)
+            no_cust_text = cust_font.render("暂无顾客等待", True, GRAY)
             self.screen.blit(no_cust_text, (820, 480))
     
     def _draw_recipe_book(self):
@@ -808,7 +870,7 @@ class MagicPotionShop:
         except:
             title_font = pygame.font.SysFont('Arial', 48)
         
-        title_surface = title_font.render("Recipe Book", True, BROWN)
+        title_surface = title_font.render("配方书", True, BROWN)
         title_rect = title_surface.get_rect(centerx=SCREEN_WIDTH // 2, y=30)
         self.screen.blit(title_surface, title_rect)
         
@@ -819,7 +881,7 @@ class MagicPotionShop:
         except:
             stats_font = pygame.font.SysFont('Arial', 24)
         
-        stats_text = f"Discovered: {stats['discovered_recipes']}/{stats['total_recipes']} "
+        stats_text = f"已发现: {stats['discovered_recipes']}/{stats['total_recipes']} "
         stats_text += f"({stats['discovery_percentage']:.1f}%)"
         stats_surface = stats_font.render(stats_text, True, BLACK)
         self.screen.blit(stats_surface, (50, 100))
@@ -836,7 +898,7 @@ class MagicPotionShop:
         
         # 绘制已发现的配方
         y = 140
-        header_text = stats_font.render("Discovered Recipes:", True, GREEN)
+        header_text = stats_font.render("已发现配方:", True, GREEN)
         self.screen.blit(header_text, (50, y))
         y += 40
         
@@ -861,7 +923,7 @@ class MagicPotionShop:
             self.screen.blit(desc_text, (100, y + 40))
             
             # 材料
-            ing_text = "Ingredients: "
+            ing_text = "材料: "
             for ing in info["ingredients"]:
                 ing_text += f"{ing.name}, "
             ing_text = ing_text.rstrip(", ")
@@ -874,7 +936,7 @@ class MagicPotionShop:
         
         # 绘制未发现的配方（在右侧）
         y = 140
-        undisc_header = stats_font.render("Undiscovered Recipes:", True, RED)
+        undisc_header = stats_font.render("未发现配方:", True, RED)
         self.screen.blit(undisc_header, (450, y))
         y += 40
         
@@ -890,20 +952,28 @@ class MagicPotionShop:
             quest_text = recipe_font.render("???", True, GRAY)
             self.screen.blit(quest_text, (460, y + 10))
             
-            # 稀有度
-            rarity_text = recipe_font.render(f"Rarity: {potion.rarity}", True, DARK_GRAY)
+            # 稀有度中文翻译
+            rarity_cn = {
+                "common": "普通",
+                "uncommon": "稀有",
+                "rare": "珍贵",
+                "epic": "史诗",
+                "legendary": "传说"
+            }
+            rarity_cn_text = rarity_cn.get(potion.rarity, potion.rarity)
+            rarity_text = recipe_font.render(f"稀有度: {rarity_cn_text}", True, DARK_GRAY)
             self.screen.blit(rarity_text, (520, y + 10))
             
             # 部分发现信息
             if info["partial_ingredients"]:
-                partial_text = "Known: "
+                partial_text = "已知材料: "
                 for ing in info["partial_ingredients"]:
                     partial_text += f"{ing.name}, "
                 partial_text = partial_text.rstrip(", ")
                 partial_surface = recipe_font.render(partial_text, True, BLUE)
                 self.screen.blit(partial_surface, (460, y + 35))
             else:
-                hint_text = recipe_font.render("Hint: Experiment with ingredients!", True, DARK_GRAY)
+                hint_text = recipe_font.render("提示: 尝试不同的材料组合!", True, DARK_GRAY)
                 self.screen.blit(hint_text, (460, y + 35))
             
             y += 70
@@ -924,12 +994,12 @@ class MagicPotionShop:
         except:
             title_font = pygame.font.SysFont('Arial', 48)
         
-        title_surface = title_font.render("Shop", True, GOLD)
+        title_surface = title_font.render("商店", True, GOLD)
         title_rect = title_surface.get_rect(centerx=SCREEN_WIDTH // 2, y=30)
         self.screen.blit(title_surface, title_rect)
         
         # 当前金币
-        gold_text = f"Current Gold: {self.game_state.gold}"
+        gold_text = f"当前金币: {self.game_state.gold}"
         try:
             gold_font = pygame.font.Font(None, 32)
         except:
@@ -944,7 +1014,7 @@ class MagicPotionShop:
         except:
             shop_font = pygame.font.SysFont('Arial', 22)
         
-        mat_header = shop_font.render("Materials for Sale:", True, BLACK)
+        mat_header = shop_font.render("材料出售:", True, BLACK)
         self.screen.blit(mat_header, (50, 120))
         
         all_materials = get_all_materials()
@@ -977,16 +1047,16 @@ class MagicPotionShop:
             
             # 价格
             price = self.game_state.inventory.get_material_price(material.id)
-            price_text = shop_font.render(f"Price: {price} gold", True, GOLD)
+            price_text = shop_font.render(f"价格: {price} 金币", True, GOLD)
             self.screen.blit(price_text, (x + 60, y + 35))
             
             # 当前库存
             stock = self.game_state.inventory.get_material_quantity(material.id)
-            stock_text = shop_font.render(f"Stock: {stock}", True, BLUE)
+            stock_text = shop_font.render(f"库存: {stock}", True, BLUE)
             self.screen.blit(stock_text, (x + 160, y + 35))
         
         # 升级部分
-        upgrade_header = shop_font.render("Equipment Upgrades:", True, BLACK)
+        upgrade_header = shop_font.render("设备升级:", True, BLACK)
         self.screen.blit(upgrade_header, (800, 80))
         
         # 显示升级信息
@@ -1059,7 +1129,7 @@ class MagicPotionShop:
             stat_font = pygame.font.SysFont('Arial', 28)
         
         # 标题
-        title_text = f"Day {self.game_state.day} Summary"
+        title_text = f"第 {self.game_state.day} 天 摘要"
         title_surface = title_font.render(title_text, True, GOLD)
         title_rect = title_surface.get_rect(centerx=SCREEN_WIDTH // 2, y=50)
         self.screen.blit(title_surface, title_rect)
@@ -1069,27 +1139,27 @@ class MagicPotionShop:
         order_summary = self.game_state.order_manager.get_daily_summary()
         
         # 订单统计
-        order_header = header_font.render("Orders:", True, WHITE)
+        order_header = header_font.render("订单统计:", True, WHITE)
         self.screen.blit(order_header, (100, 150))
         
-        completed_text = stat_font.render(f"Completed: {order_summary['completed']}", True, GREEN)
+        completed_text = stat_font.render(f"已完成: {order_summary['completed']}", True, GREEN)
         self.screen.blit(completed_text, (100, 200))
         
-        failed_text = stat_font.render(f"Failed: {order_summary['failed']}", True, RED)
+        failed_text = stat_font.render(f"已失败: {order_summary['failed']}", True, RED)
         self.screen.blit(failed_text, (100, 240))
         
         # 金币统计
-        gold_header = header_font.render("Finances:", True, WHITE)
+        gold_header = header_font.render("财务统计:", True, WHITE)
         self.screen.blit(gold_header, (400, 150))
         
-        earned_text = stat_font.render(f"Gold Earned Today: {order_summary['total_gold']}", True, GOLD)
+        earned_text = stat_font.render(f"今日收入: {order_summary['total_gold']} 金币", True, GOLD)
         self.screen.blit(earned_text, (400, 200))
         
-        current_text = stat_font.render(f"Current Gold: {stats['current_gold']}", True, GOLD)
+        current_text = stat_font.render(f"当前金币: {stats['current_gold']}", True, GOLD)
         self.screen.blit(current_text, (400, 240))
         
         # 满意度
-        satisfaction_header = header_font.render("Customer Satisfaction:", True, WHITE)
+        satisfaction_header = header_font.render("顾客满意度:", True, WHITE)
         self.screen.blit(satisfaction_header, (700, 150))
         
         satisfaction_text = stat_font.render(f"{int(stats['current_satisfaction'])}%", True, 
@@ -1098,25 +1168,25 @@ class MagicPotionShop:
         self.screen.blit(satisfaction_text, (700, 200))
         
         # 总体统计
-        total_header = header_font.render("Overall Statistics:", True, WHITE)
+        total_header = header_font.render("总体统计:", True, WHITE)
         self.screen.blit(total_header, (100, 350))
         
-        total_days = stat_font.render(f"Total Days: {stats['total_days']}", True, WHITE)
+        total_days = stat_font.render(f"总天数: {stats['total_days']}", True, WHITE)
         self.screen.blit(total_days, (100, 400))
         
-        total_completed = stat_font.render(f"Total Orders Completed: {stats['total_orders_completed']}", True, GREEN)
+        total_completed = stat_font.render(f"总完成订单: {stats['total_orders_completed']}", True, GREEN)
         self.screen.blit(total_completed, (100, 440))
         
-        total_failed = stat_font.render(f"Total Orders Failed: {stats['total_orders_failed']}", True, RED)
+        total_failed = stat_font.render(f"总失败订单: {stats['total_orders_failed']}", True, RED)
         self.screen.blit(total_failed, (100, 480))
         
-        total_gold = stat_font.render(f"Total Gold Earned: {stats['total_gold_earned']}", True, GOLD)
+        total_gold = stat_font.render(f"总收入金币: {stats['total_gold_earned']}", True, GOLD)
         self.screen.blit(total_gold, (100, 520))
         
         # 配方发现统计
         recipe_stats = self.recipe_book.get_discovery_stats()
         recipe_text = stat_font.render(
-            f"Recipes Discovered: {recipe_stats['discovered_recipes']}/{recipe_stats['total_recipes']}",
+            f"已发现配方: {recipe_stats['discovered_recipes']}/{recipe_stats['total_recipes']}",
             True, PURPLE
         )
         self.screen.blit(recipe_text, (100, 560))
@@ -1139,7 +1209,7 @@ class MagicPotionShop:
             stat_font = pygame.font.SysFont('Arial', 28)
         
         # 标题
-        title_surface = title_font.render("Game Over", True, RED)
+        title_surface = title_font.render("游戏结束", True, RED)
         title_rect = title_surface.get_rect(centerx=SCREEN_WIDTH // 2, y=80)
         self.screen.blit(title_surface, title_rect)
         
@@ -1153,16 +1223,16 @@ class MagicPotionShop:
         stats = self.game_state.get_statistics()
         recipe_stats = self.recipe_book.get_discovery_stats()
         
-        stat_header = reason_font.render("Final Statistics:", True, GOLD)
-        self.screen.blit(stat_header, (SCREEN_WIDTH // 2 - 100, 250))
+        stat_header = reason_font.render("最终统计:", True, GOLD)
+        self.screen.blit(stat_header, (SCREEN_WIDTH // 2 - 60, 250))
         
         stats_text = [
-            f"Days Survived: {stats['total_days']}",
-            f"Orders Completed: {stats['total_orders_completed']}",
-            f"Orders Failed: {stats['total_orders_failed']}",
-            f"Total Gold Earned: {stats['total_gold_earned']}",
-            f"Highest Day Gold: {stats['highest_day_gold']}",
-            f"Recipes Discovered: {recipe_stats['discovered_recipes']}/{recipe_stats['total_recipes']}"
+            f"生存天数: {stats['total_days']}",
+            f"完成订单: {stats['total_orders_completed']}",
+            f"失败订单: {stats['total_orders_failed']}",
+            f"总收入: {stats['total_gold_earned']} 金币",
+            f"最高日收入: {stats['highest_day_gold']} 金币",
+            f"发现配方: {recipe_stats['discovered_recipes']}/{recipe_stats['total_recipes']}"
         ]
         
         y = 300

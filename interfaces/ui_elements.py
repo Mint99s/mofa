@@ -62,7 +62,6 @@ class Button:
         elif event.type == pygame.MOUSEBUTTONDOWN:
             if event.button == 1 and self.rect.collidepoint(event.pos):
                 self.is_clicked = True
-                return True
         
         elif event.type == pygame.MOUSEBUTTONUP:
             if event.button == 1 and self.is_clicked:
