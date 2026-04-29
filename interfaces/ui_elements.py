@@ -13,6 +13,9 @@ from config import (
     SCREEN_WIDTH, SCREEN_HEIGHT
 )
 
+# 导入字体工具
+from utils.font_utils import get_chinese_font
+
 
 class Button:
     """按钮类"""
@@ -44,11 +47,8 @@ class Button:
         self._init_font()
     
     def _init_font(self):
-        """初始化字体"""
-        try:
-            self.font = pygame.font.Font(None, self.font_size)
-        except:
-            self.font = pygame.font.SysFont('Arial', self.font_size)
+        """初始化字体 - 使用支持中文的字体"""
+        self.font = get_chinese_font(self.font_size)
     
     def handle_event(self, event: pygame.event.Event) -> bool:
         """处理事件"""
@@ -111,11 +111,8 @@ class Label:
         self.color = color
         self.background = background
         
-        # 字体
-        try:
-            self.font = pygame.font.Font(None, font_size)
-        except:
-            self.font = pygame.font.SysFont('Arial', font_size)
+        # 字体 - 使用支持中文的字体
+        self.font = get_chinese_font(font_size)
         
         self._update_surface()
     
@@ -178,12 +175,9 @@ class ProgressBar:
         # 绘制边框
         pygame.draw.rect(surface, self.border_color, self.rect, 2)
         
-        # 绘制文字
+        # 绘制文字 - 使用支持中文的字体
         if show_text:
-            try:
-                font = pygame.font.Font(None, font_size)
-            except:
-                font = pygame.font.SysFont('Arial', font_size)
+            font = get_chinese_font(font_size)
             
             text = f"{int(self.current_value)}/{int(self.max_value)}"
             text_surface = font.render(text, True, WHITE)
@@ -246,12 +240,9 @@ class InventorySlot:
             )
             pygame.draw.rect(surface, self.color, inner_rect)
             
-            # 显示物品数量
+            # 显示物品数量 - 使用支持中文的字体
             if show_quantity and self.quantity > 1:
-                try:
-                    font = pygame.font.Font(None, 18)
-                except:
-                    font = pygame.font.SysFont('Arial', 18)
+                font = get_chinese_font(18)
                 
                 text = str(self.quantity)
                 text_surface = font.render(text, True, WHITE)
@@ -292,12 +283,9 @@ class Panel:
         # 边框
         pygame.draw.rect(surface, self.border_color, self.rect, 3)
         
-        # 标题
+        # 标题 - 使用支持中文的字体
         if self.title:
-            try:
-                font = pygame.font.Font(None, 28)
-            except:
-                font = pygame.font.SysFont('Arial', 28)
+            font = get_chinese_font(28)
             
             title_surface = font.render(self.title, True, BLACK)
             title_rect = title_surface.get_rect(
@@ -317,7 +305,7 @@ class MessagePopup:
     
     def __init__(self, x: int, y: int, width: int, height: int,
                  title: str = "", message: str = "",
-                 button_text: str = "OK"):
+                 button_text: str = "确定"):
         self.rect = pygame.Rect(x, y, width, height)
         self.title = title
         self.message = message
@@ -362,13 +350,9 @@ class MessagePopup:
         pygame.draw.rect(surface, (240, 240, 240), self.rect)
         pygame.draw.rect(surface, BLACK, self.rect, 4)
         
-        # 标题
-        try:
-            title_font = pygame.font.Font(None, 32)
-            message_font = pygame.font.Font(None, 24)
-        except:
-            title_font = pygame.font.SysFont('Arial', 32)
-            message_font = pygame.font.SysFont('Arial', 24)
+        # 标题 - 使用支持中文的字体
+        title_font = get_chinese_font(32)
+        message_font = get_chinese_font(24)
         
         title_surface = title_font.render(self.title, True, BLACK)
         title_rect = title_surface.get_rect(

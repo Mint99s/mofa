@@ -37,6 +37,9 @@ from potions.potion import (
 # 导入UI元素
 from interfaces.ui_elements import Button, Label, ProgressBar, InventorySlot, Panel, MessagePopup
 
+# 导入字体工具
+from utils.font_utils import get_chinese_font
+
 
 class MagicPotionShop:
     """魔法药水工坊主类"""
@@ -567,21 +570,15 @@ class MagicPotionShop:
         # 背景
         self.screen.fill((30, 30, 60))
         
-        # 标题
-        try:
-            title_font = pygame.font.Font(None, 64)
-        except:
-            title_font = pygame.font.SysFont('Arial', 64)
+        # 标题 - 使用支持中文的字体
+        title_font = get_chinese_font(64)
         
         title_surface = title_font.render("魔法药水工坊", True, GOLD)
         title_rect = title_surface.get_rect(centerx=SCREEN_WIDTH // 2, y=100)
         self.screen.blit(title_surface, title_rect)
         
-        # 副标题
-        try:
-            sub_font = pygame.font.Font(None, 32)
-        except:
-            sub_font = pygame.font.SysFont('Arial', 32)
+        # 副标题 - 使用支持中文的字体
+        sub_font = get_chinese_font(32)
         
         sub_surface = sub_font.render("酿造 · 出售 · 致富!", True, WHITE)
         sub_rect = sub_surface.get_rect(centerx=SCREEN_WIDTH // 2, y=180)
@@ -606,31 +603,22 @@ class MagicPotionShop:
         self.day_label.draw(self.screen)
         self.time_label.draw(self.screen)
         
-        # 暂停提示
+        # 暂停提示 - 使用支持中文的字体
         if self.game_state.is_paused:
-            try:
-                pause_font = pygame.font.Font(None, 48)
-            except:
-                pause_font = pygame.font.SysFont('Arial', 48)
+            pause_font = get_chinese_font(48)
             
             pause_surface = pause_font.render("已暂停", True, RED)
             pause_rect = pause_surface.get_rect(center=(SCREEN_WIDTH // 2, 400))
             self.screen.blit(pause_surface, pause_rect)
         
-        # 材料库存区域
-        try:
-            inv_font = pygame.font.Font(None, 24)
-        except:
-            inv_font = pygame.font.SysFont('Arial', 24)
+        # 材料库存区域 - 使用支持中文的字体
+        inv_font = get_chinese_font(24)
         
         inv_label = inv_font.render("材料库存", True, BLACK)
         self.screen.blit(inv_label, (20, 60))
         
-        # 绘制配料提示
-        try:
-            hint_font = pygame.font.Font(None, 18)
-        except:
-            hint_font = pygame.font.SysFont('Arial', 18)
+        # 绘制配料提示 - 使用支持中文的字体
+        hint_font = get_chinese_font(18)
         
         # 显示当前材料组合提示
         ingredients = self.game_state.cauldron_ingredients
@@ -686,14 +674,11 @@ class MagicPotionShop:
                 pygame.draw.circle(self.screen, (255, 255, 255, 100),
                                   (bubble_x, bubble_y), 3)
         
-        # 坩埚标签
-        try:
-            cauldron_font = pygame.font.Font(None, 28)
-        except:
-            cauldron_font = pygame.font.SysFont('Arial', 28)
+        # 坩埚标签 - 使用支持中文的字体
+        cauldron_font = get_chinese_font(28)
         
-        cauldron_label = cauldron_font.render("Cauldron", True, BLACK)
-        self.screen.blit(cauldron_label, (self.cauldron_rect.centerx - 40, self.cauldron_rect.y - 40))
+        cauldron_label = cauldron_font.render("坩埚", True, BLACK)
+        self.screen.blit(cauldron_label, (self.cauldron_rect.centerx - 28, self.cauldron_rect.y - 40))
         
         # 坩埚槽位
         for slot in self.cauldron_slots:
@@ -731,11 +716,8 @@ class MagicPotionShop:
                         (800, 80, 380, 300))
         pygame.draw.rect(self.screen, BLACK, (800, 80, 380, 300), 2)
         
-        # 标题
-        try:
-            title_font = pygame.font.Font(None, 28)
-        except:
-            title_font = pygame.font.SysFont('Arial', 28)
+        # 标题 - 使用支持中文的字体
+        title_font = get_chinese_font(28)
         
         title_surface = title_font.render("订单列表", True, BLACK)
         self.screen.blit(title_surface, (820, 90))
@@ -743,10 +725,8 @@ class MagicPotionShop:
         # 绘制订单
         orders = self.game_state.order_manager.get_all_active_orders()
         
-        try:
-            order_font = pygame.font.Font(None, 20)
-        except:
-            order_font = pygame.font.SysFont('Arial', 20)
+        # 使用支持中文的字体
+        order_font = get_chinese_font(20)
         
         for i, order in enumerate(orders):
             y = 130 + i * 80
@@ -798,11 +778,8 @@ class MagicPotionShop:
                         (800, 400, 380, 200))
         pygame.draw.rect(self.screen, BLACK, (800, 400, 380, 200), 2)
         
-        # 标题
-        try:
-            title_font = pygame.font.Font(None, 28)
-        except:
-            title_font = pygame.font.SysFont('Arial', 28)
+        # 标题 - 使用支持中文的字体
+        title_font = get_chinese_font(28)
         
         title_surface = title_font.render("等待顾客", True, BLACK)
         self.screen.blit(title_surface, (820, 410))
@@ -810,10 +787,8 @@ class MagicPotionShop:
         # 绘制顾客
         customers = self.game_state.customer_manager.customers
         
-        try:
-            cust_font = pygame.font.Font(None, 18)
-        except:
-            cust_font = pygame.font.SysFont('Arial', 18)
+        # 使用支持中文的字体
+        cust_font = get_chinese_font(18)
         
         # 心情中文翻译
         mood_cn = {
@@ -864,22 +839,16 @@ class MagicPotionShop:
         # 背景
         self.screen.fill((240, 230, 210))
         
-        # 标题
-        try:
-            title_font = pygame.font.Font(None, 48)
-        except:
-            title_font = pygame.font.SysFont('Arial', 48)
+        # 标题 - 使用支持中文的字体
+        title_font = get_chinese_font(48)
         
         title_surface = title_font.render("配方书", True, BROWN)
         title_rect = title_surface.get_rect(centerx=SCREEN_WIDTH // 2, y=30)
         self.screen.blit(title_surface, title_rect)
         
-        # 统计信息
+        # 统计信息 - 使用支持中文的字体
         stats = self.recipe_book.get_discovery_stats()
-        try:
-            stats_font = pygame.font.Font(None, 24)
-        except:
-            stats_font = pygame.font.SysFont('Arial', 24)
+        stats_font = get_chinese_font(24)
         
         stats_text = f"已发现: {stats['discovered_recipes']}/{stats['total_recipes']} "
         stats_text += f"({stats['discovery_percentage']:.1f}%)"
@@ -891,10 +860,8 @@ class MagicPotionShop:
         discovered = self.recipe_book.get_discovered_recipes()
         undiscovered = self.recipe_book.get_undiscovered_recipes()
         
-        try:
-            recipe_font = pygame.font.Font(None, 20)
-        except:
-            recipe_font = pygame.font.SysFont('Arial', 20)
+        # 使用支持中文的字体
+        recipe_font = get_chinese_font(20)
         
         # 绘制已发现的配方
         y = 140
@@ -988,31 +955,22 @@ class MagicPotionShop:
         # 背景
         self.screen.fill((240, 220, 180))
         
-        # 标题
-        try:
-            title_font = pygame.font.Font(None, 48)
-        except:
-            title_font = pygame.font.SysFont('Arial', 48)
+        # 标题 - 使用支持中文的字体
+        title_font = get_chinese_font(48)
         
         title_surface = title_font.render("商店", True, GOLD)
         title_rect = title_surface.get_rect(centerx=SCREEN_WIDTH // 2, y=30)
         self.screen.blit(title_surface, title_rect)
         
-        # 当前金币
+        # 当前金币 - 使用支持中文的字体
         gold_text = f"当前金币: {self.game_state.gold}"
-        try:
-            gold_font = pygame.font.Font(None, 32)
-        except:
-            gold_font = pygame.font.SysFont('Arial', 32)
+        gold_font = get_chinese_font(32)
         
         gold_surface = gold_font.render(gold_text, True, GOLD)
         self.screen.blit(gold_surface, (50, 80))
         
-        # 材料商店
-        try:
-            shop_font = pygame.font.Font(None, 22)
-        except:
-            shop_font = pygame.font.SysFont('Arial', 22)
+        # 材料商店 - 使用支持中文的字体
+        shop_font = get_chinese_font(22)
         
         mat_header = shop_font.render("材料出售:", True, BLACK)
         self.screen.blit(mat_header, (50, 120))
@@ -1059,51 +1017,48 @@ class MagicPotionShop:
         upgrade_header = shop_font.render("设备升级:", True, BLACK)
         self.screen.blit(upgrade_header, (800, 80))
         
-        # 显示升级信息
+        # 显示升级信息 - 使用支持中文的字体
         upgrade_info = self.game_state.upgrade_system.get_upgrade_info()
         
-        try:
-            info_font = pygame.font.Font(None, 18)
-        except:
-            info_font = pygame.font.SysFont('Arial', 18)
+        info_font = get_chinese_font(18)
         
         # 坩埚升级
         crucible_level = upgrade_info["crucible"]["level"] + 1
         crucible_max = upgrade_info["crucible"]["max_level"]
-        crucible_text = info_font.render(f"Crucible: Lv.{crucible_level}/{crucible_max}", True, BLACK)
+        crucible_text = info_font.render(f"坩埚: Lv.{crucible_level}/{crucible_max}", True, BLACK)
         self.screen.blit(crucible_text, (800, 110))
         
         crucible_cost = upgrade_info["crucible"]["cost"]
         if crucible_cost:
-            cost_text = info_font.render(f"Next: {crucible_cost} gold", True, GOLD)
+            cost_text = info_font.render(f"下一级: {crucible_cost} 金币", True, GOLD)
         else:
-            cost_text = info_font.render("MAX LEVEL", True, GREEN)
+            cost_text = info_font.render("已满级", True, GREEN)
         self.screen.blit(cost_text, (800, 130))
         
         # 火候升级
         heat_level = upgrade_info["heat"]["level"] + 1
         heat_max = upgrade_info["heat"]["max_level"]
-        heat_text = info_font.render(f"Heat Control: Lv.{heat_level}/{heat_max}", True, BLACK)
+        heat_text = info_font.render(f"火候控制: Lv.{heat_level}/{heat_max}", True, BLACK)
         self.screen.blit(heat_text, (800, 170))
         
         heat_cost = upgrade_info["heat"]["cost"]
         if heat_cost:
-            cost_text = info_font.render(f"Next: {heat_cost} gold", True, GOLD)
+            cost_text = info_font.render(f"下一级: {heat_cost} 金币", True, GOLD)
         else:
-            cost_text = info_font.render("MAX LEVEL", True, GREEN)
+            cost_text = info_font.render("已满级", True, GREEN)
         self.screen.blit(cost_text, (800, 190))
         
         # 搅拌升级
         stir_level = upgrade_info["stir"]["level"] + 1
         stir_max = upgrade_info["stir"]["max_level"]
-        stir_text = info_font.render(f"Stirring: Lv.{stir_level}/{stir_max}", True, BLACK)
+        stir_text = info_font.render(f"搅拌: Lv.{stir_level}/{stir_max}", True, BLACK)
         self.screen.blit(stir_text, (800, 230))
         
         stir_cost = upgrade_info["stir"]["cost"]
         if stir_cost:
-            cost_text = info_font.render(f"Next: {stir_cost} gold", True, GOLD)
+            cost_text = info_font.render(f"下一级: {stir_cost} 金币", True, GOLD)
         else:
-            cost_text = info_font.render("MAX LEVEL", True, GREEN)
+            cost_text = info_font.render("已满级", True, GREEN)
         self.screen.blit(cost_text, (800, 250))
         
         # 升级按钮
@@ -1119,14 +1074,10 @@ class MagicPotionShop:
         # 背景
         self.screen.fill((30, 30, 50))
         
-        try:
-            title_font = pygame.font.Font(None, 48)
-            header_font = pygame.font.Font(None, 32)
-            stat_font = pygame.font.Font(None, 28)
-        except:
-            title_font = pygame.font.SysFont('Arial', 48)
-            header_font = pygame.font.SysFont('Arial', 32)
-            stat_font = pygame.font.SysFont('Arial', 28)
+        # 使用支持中文的字体
+        title_font = get_chinese_font(48)
+        header_font = get_chinese_font(32)
+        stat_font = get_chinese_font(28)
         
         # 标题
         title_text = f"第 {self.game_state.day} 天 摘要"
@@ -1199,14 +1150,10 @@ class MagicPotionShop:
         # 背景
         self.screen.fill((40, 20, 20))
         
-        try:
-            title_font = pygame.font.Font(None, 64)
-            reason_font = pygame.font.Font(None, 32)
-            stat_font = pygame.font.Font(None, 28)
-        except:
-            title_font = pygame.font.SysFont('Arial', 64)
-            reason_font = pygame.font.SysFont('Arial', 32)
-            stat_font = pygame.font.SysFont('Arial', 28)
+        # 使用支持中文的字体
+        title_font = get_chinese_font(64)
+        reason_font = get_chinese_font(32)
+        stat_font = get_chinese_font(28)
         
         # 标题
         title_surface = title_font.render("游戏结束", True, RED)
